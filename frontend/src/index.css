@@ -1,0 +1,79 @@
+
+
+@import "tailwindcss";
+
+/* AFTERHOURS — Brand Theme */
+@theme {
+  --color-brand-bg: #0B0B0B;
+  --color-brand-surface: #171717;
+  --color-brand-primary: #FF6B00;
+  --color-brand-text: #FFFFFF;
+  --color-brand-muted: #A3A3A3;
+}
+
+/* Global Styles */
+:root {
+  font-family: Inter, Arial, sans-serif;
+  font-synthesis: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: var(--color-brand-primary);
+  color: #000000;
+}
+
+
+
+/* Floating sneaker animation */
+@keyframes sneakerFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(-2deg);
+  }
+}
+
+.hero-float {
+  animation: sneakerFloat 5s ease-in-out infinite;
+}
+
+/* Accessibility: reduce motion when requested */
+@media (prefers-reduced-motion: reduce) {
+  .hero-float {
+    animation: none;
+  }
+}
+
+
+@keyframes taglineFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[taglineFloat_3s_ease-in-out_infinite\] {
+    animation: none;
+  }
+}

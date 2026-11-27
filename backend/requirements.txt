@@ -1,0 +1,18 @@
+# Dependencies through Phase 3.
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0,<2.1
+alembic>=1.13
+psycopg2-binary>=2.9
+pydantic-settings>=2.4
+
+# Authentication (Phase 3)
+# python-jose 3.4.0+ contains fixes for known JWT security advisories.
+python-jose[cryptography]>=3.4.0
+pwdlib[argon2]>=0.2
+# Required by pydantic's EmailStr
+email-validator>=2.1
+
+# Testing
+pytest>=8.0
+httpx>=0.27
