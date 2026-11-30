@@ -18,12 +18,15 @@ from app.models.catalog import ProductVariant
 
 
 def ensure_mock_enabled() -> None:
-    """Never allow simulated payments in production."""
+    """Allow mock payments in development, testing, or explicit demo mode."""
 
-    if settings.environment not in ("development", "testing"):
+    if (
+        settings.environment not in ("development", "testing")
+        and not settings.allow_demo_payments
+    ):
         raise HTTPException(
             status_code=403,
-            detail="Mock payments are disabled in production",
+            detail="Demo payments are disabled",
         )
 
 

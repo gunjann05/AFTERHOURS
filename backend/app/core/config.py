@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     app_name: str = "AFTERHOURS API"
     environment: Literal["development", "testing", "production"] = "development"
     debug: bool = False
+    allow_demo_payments: bool = False
 
     database_url: str
     secret_key: str = Field(min_length=32)
