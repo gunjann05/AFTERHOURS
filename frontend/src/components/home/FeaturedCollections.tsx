@@ -86,7 +86,11 @@ function FeaturedCollections() {
                 src={collection.image}
                 alt={`${collection.name} sneaker collection`}
                 loading="lazy"
-                className="pointer-events-none absolute left-1/2 top-[47%] h-[57%] w-[75%] -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-105"
+                className={`pointer-events-none absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-105 ${
+  collection.name === "New Balance"
+    ? "h-[75%] w-[95%]"
+    : "h-[57%] w-[75%]"
+}`}
               />
 
               {/* Subtle bottom gradient */}
